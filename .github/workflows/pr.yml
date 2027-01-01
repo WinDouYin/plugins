@@ -1,0 +1,46 @@
+# Checks a pull request before it is merged: registry.json and every
+# packages/<id>/plugin.json (scripts/check.mjs, scripts/registry.test.mjs), and
+# that a new folder in packages/ comes from the repository's owner, a member or
+# a collaborator. packages/ and registry.json hold WindowIn-community's own
+# plugins only: a plugin kept in its author's own repository is listed by its
+# author, through the windowin-plugin topic on GitHub (README, The market).
+name: pr
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: check
+        run: node scripts/check.mjs
+      - name: tests
+        run: node --test scripts/
+
+  ours-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: no new package from outside
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          WHO: ${{ github.event.pull_request.author_association }}
+        run: |
+          case "$WHO" in OWNER|MEMBER|COLLABORATOR) echo "$WHO: may add a package"; exit 0;; esac
+          added=$(git diff --diff-filter=A --name-only "$BASE...$HEAD" -- 'packages/*/plugin.json')
+          if [ -n "$added" ]; then
+            for f in $added; do echo "::error file=$f::packages/ holds WindowIn-community's own plugins only. Keep yours in your own repository and tag it windowin-plugin on GitHub: WindowIn's plugin market lists it from there (README, The market)."; done
+            exit 1
+          fi
+          echo "no new package"

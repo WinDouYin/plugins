@@ -1,6 +1,10 @@
-# 每小时重建 dist 分支的 tagged.json：GitHub topic windowin-plugin 下的仓库，
-# 读每个仓根目录的 plugin.json 与最新 Release 的 <id>-<version>.zip 资产。
-# WindowIn 的插件市场通过 raw.githubusercontent.com/WinDouYin/plugins/dist/tagged.json 读取。
+# Builds tagged.json on the `dist` branch every hour: the repositories tagged
+# windowin-plugin, which WindowIn's plugin market lists under Discover.
+# WindowIn reads it through
+# raw.githubusercontent.com/WindowIn-community/WindowIn-plugin/dist/tagged.json
+# (and the jsDelivr mirror). scripts/tagged.mjs reads each repository's
+# plugin.json and its latest release's <id>-<version>.zip, as WindowIn's
+# PluginCatalog reads them (scripts/tagged-kind.mjs, scripts/registry.mjs).
 name: tagged
 
 on:
