@@ -9,9 +9,9 @@ WindowIn 的插件市场读这里的两份文件：
 
 宿主（`WindowIn.Plugin/PluginCatalog.cs`）依次读：
 
-1. `https://raw.githubusercontent.com/WinDouYin/plugins/main/registry.json`
-2. `https://raw.githubusercontent.com/WinDouYin/plugins/dist/tagged.json`（超过 48 小时视为过期）
-3. 国内镜像 `https://cdn.jsdelivr.net/gh/WinDouYin/plugins@main/registry.json` / `@dist/tagged.json`
+1. `https://raw.githubusercontent.com/WindowIn-community/WindowIn-plugin/main/registry.json`
+2. `https://raw.githubusercontent.com/WindowIn-community/WindowIn-plugin/dist/tagged.json`（超过 48 小时视为过期）
+3. 国内镜像 `https://cdn.jsdelivr.net/gh/WindowIn-community/WindowIn-plugin@main/registry.json` / `@dist/tagged.json`
 4. 环境变量 `WINDOWIN_PLUGIN_CATALOG`：一个 JSON 地址（放最前）或 `off`（不联网，只列已安装）
 
 ## 发布自己的插件（不用提 PR）
@@ -31,10 +31,10 @@ WindowIn 的插件市场读这里的两份文件：
   "author": "ReZe20",
   "kind": "douyin-backend",
   "version": "1.0.0",
-  "repo": "WinDouYin/windouyin",
+  "repo": "WindowIn-community/windouyin",
   "asset": "win.douyin.backend-1.0.0.zip",
-  "url": "https://github.com/WinDouYin/windouyin/releases/download/v1.0.0/win.douyin.backend-1.0.0.zip",
-  "apiUrl": "https://api.github.com/repos/WinDouYin/windouyin/releases/assets/982969982",
+  "url": "https://github.com/WindowIn-community/windouyin/releases/download/v1.0.0/win.douyin.backend-1.0.0.zip",
+  "apiUrl": "https://api.github.com/repos/WindowIn-community/windouyin/releases/assets/982969982",
   "sha256": "…",
   "size": 733119,
   "contract": 1,
@@ -48,8 +48,8 @@ WindowIn 的插件市场读这里的两份文件：
 
 宿主只接受 `url` 为 `https://github.com/<owner>/<repo>/releases/download/...` 且 `<owner>/<repo>` 与条目的 `repo` 一致的下载地址；`sha256` 有值时下载后校验。
 
-私有仓的插件（例如官方 `WinDouYin/windouyin`）匿名下载会 404：宿主在环境变量 `WINDOWIN_GITHUB_TOKEN`（或 `GITHUB_TOKEN`）有 GitHub 令牌时，改走条目的 `apiUrl`（`https://api.github.com/repos/<owner>/<repo>/releases/assets/<id>`，`Accept: application/octet-stream`）。
+私有仓的插件（例如官方 `WindowIn-community/windouyin`）匿名下载会 404：宿主在环境变量 `WINDOWIN_GITHUB_TOKEN`（或 `GITHUB_TOKEN`）有 GitHub 令牌时，改走条目的 `apiUrl`（`https://api.github.com/repos/<owner>/<repo>/releases/assets/<id>`，`Accept: application/octet-stream`）。
 
 ## 官方插件
 
-官方取数后端插件 `WinDouYin.Douyin` 在私有仓 [WinDouYin/windouyin](https://github.com/WinDouYin/windouyin) 维护，由 `registry.json` 收录。
+官方取数后端插件 `WinDouYin.Douyin` 在私有仓 [WindowIn-community/windouyin](https://github.com/WindowIn-community/windouyin) 维护，由 `registry.json` 收录。
