@@ -104,6 +104,7 @@ for (const r of repos) {
     repo,
     asset: a.name,
     url: a.browser_download_url,
+    apiUrl: typeof a.url === "string" && /^https:\/\/api\.github\.com\/repos\/[^/]+\/[^/]+\/releases\/assets\/\d+$/.test(a.url) ? a.url : "",
     sha256: digest,
     size: typeof a.size === "number" ? a.size : 0,
     contract: Number.isInteger(m.contract) ? m.contract : null,

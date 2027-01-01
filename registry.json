@@ -13,11 +13,19 @@
       "sha256": "43858b6e7a34993e7edc4807f11341887c4f6b270fef38954e56253b854c6740",
       "size": 733119,
       "contract": 1,
-      "capabilities": ["login", "resources", "nav"],
+      "capabilities": [
+        "login",
+        "resources",
+        "nav"
+      ],
       "icon": "",
-      "summary": { "zh": "提供视频、账号和消息服务。", "en": "Videos, accounts and messages for WindowIn." },
+      "summary": {
+        "zh": "提供视频、账号和消息服务。",
+        "en": "Videos, accounts and messages for WindowIn."
+      },
       "stars": 0,
-      "community": false
+      "community": false,
+      "apiUrl": "https://api.github.com/repos/WinDouYin/windouyin/releases/assets/982969982"
     }
   ]
 }

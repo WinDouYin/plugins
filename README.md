@@ -34,6 +34,7 @@ WindowIn 的插件市场读这里的两份文件：
   "repo": "WinDouYin/windouyin",
   "asset": "win.douyin.backend-1.0.0.zip",
   "url": "https://github.com/WinDouYin/windouyin/releases/download/v1.0.0/win.douyin.backend-1.0.0.zip",
+  "apiUrl": "https://api.github.com/repos/WinDouYin/windouyin/releases/assets/982969982",
   "sha256": "…",
   "size": 733119,
   "contract": 1,
@@ -46,6 +47,8 @@ WindowIn 的插件市场读这里的两份文件：
 ```
 
 宿主只接受 `url` 为 `https://github.com/<owner>/<repo>/releases/download/...` 且 `<owner>/<repo>` 与条目的 `repo` 一致的下载地址；`sha256` 有值时下载后校验。
+
+私有仓的插件（例如官方 `WinDouYin/windouyin`）匿名下载会 404：宿主在环境变量 `WINDOWIN_GITHUB_TOKEN`（或 `GITHUB_TOKEN`）有 GitHub 令牌时，改走条目的 `apiUrl`（`https://api.github.com/repos/<owner>/<repo>/releases/assets/<id>`，`Accept: application/octet-stream`）。
 
 ## 官方插件
 
