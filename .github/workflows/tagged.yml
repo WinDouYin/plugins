@@ -1,0 +1,43 @@
+# 每小时重建 dist 分支的 tagged.json：GitHub topic windowin-plugin 下的仓库，
+# 读每个仓根目录的 plugin.json 与最新 Release 的 <id>-<version>.zip 资产。
+# WindowIn 的插件市场通过 raw.githubusercontent.com/WinDouYin/plugins/dist/tagged.json 读取。
+name: tagged
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: dist-branch
+
+jobs:
+  tagged:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin dist; then
+            git worktree add -B dist "$RUNNER_TEMP/dist" FETCH_HEAD
+          else
+            git worktree add --orphan -b dist "$RUNNER_TEMP/dist"
+          fi
+          node scripts/tagged.mjs "$RUNNER_TEMP/dist"
+          cd "$RUNNER_TEMP/dist"
+          git add -A tagged.json
+          if git diff --cached --quiet; then
+            echo "tagged.json is current"
+          else
+            git commit -q -m "tagged: $(date -u +%FT%H:%MZ)"
+            git push origin dist
+          fi

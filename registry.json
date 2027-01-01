@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "id": "win.douyin.backend",
+      "name": "WinDouYin",
+      "author": "ReZe20",
+      "kind": "douyin-backend",
+      "version": "1.0.0",
+      "repo": "WinDouYin/windouyin",
+      "asset": "win.douyin.backend-1.0.0.zip",
+      "url": "https://github.com/WinDouYin/windouyin/releases/download/v1.0.0/win.douyin.backend-1.0.0.zip",
+      "sha256": "43858b6e7a34993e7edc4807f11341887c4f6b270fef38954e56253b854c6740",
+      "size": 733119,
+      "contract": 1,
+      "capabilities": ["login", "resources", "nav"],
+      "icon": "",
+      "summary": { "zh": "提供视频、账号和消息服务。", "en": "Videos, accounts and messages for WindowIn." },
+      "stars": 0,
+      "community": false
+    }
+  ]
+}
